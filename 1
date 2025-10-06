@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>love you</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 3px solid #ff9a9e;
+        }
+
+        .password-section {
+            transition: all 0.5s ease;
+        }
+
+        .welcome-section {
+            display: none;
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 0 rgba(255, 107, 107, 0.2);
+        }
+
+        .question {
+            background: #fff5f7;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            border-left: 5px solid #ff9a9e;
+            text-align: left;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            color: #e91e63;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffcdd2;
+            border-radius: 10px;
+            font-size: 1.1em;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        .answer-input:focus {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+            outline: none;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff9a9e);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #ffcdd2;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .welcome-title {
+            color: #ff6b6b;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .love-message {
+            font-size: 1.8em;
+            color: #e91e63;
+            margin: 25px 0;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .heart {
+            font-size: 4em;
+            color: #ff6b6b;
+            animation: heartbeat 1.2s infinite;
+            margin: 20px 0;
+        }
+
+        .emoji {
+            font-size: 2.5em;
+            margin: 15px 0;
+        }
+
+        .hint {
+            color: #ff9a9e;
+            font-size: 0.9em;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .kiss {
+            font-size: 3em;
+            animation: kiss 2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes kiss {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.3) rotate(-10deg); }
+            50% { transform: scale(1.1) rotate(10deg); }
+            75% { transform: scale(1.2) rotate(-5deg); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 2em;
+            animation: float 6s infinite ease-in-out;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.7; }
+            25% { transform: translate(100px, -50px) rotate(90deg); opacity: 1; }
+            50% { transform: translate(50px, -100px) rotate(180deg); opacity: 0.8; }
+            75% { transform: translate(-50px, -50px) rotate(270deg); opacity: 0.9; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 回答一些小问题吧 -->
+    <div class="container password-section" id="passwordSection">
+        <h1>💖 ！开始答题！ 💖</h1>
+        <p style="color: #ff9a9e; margin-bottom: 30px; font-size: 1.1em;">猜猜答案是什么～</p>
+        
+        <div class="question">
+            <div class="question-text">第一题：我们家里有几口人？</div>
+            <input type="number" class="answer-input" id="answer1" placeholder="请输入数字">
+            <div class="hint">💡 提示：包括天上飞的地上跑的长翅膀的长尾巴的长的一模一样的</div>
+        </div>
+        
+        <div class="question">
+            <div class="question-text">第二题：这些人里有几个人戴着面具？</div>
+            <input type="number" class="answer-input" id="answer2" placeholder="请输入数字">
+            <div class="hint">💡 提示：物理意义上的戴着面具</div>
+        </div>
+        
+        <div class="question">
+            <div class="question-text">第三题：有几个人不喜欢你？</div>
+            <input type="number" class="answer-input" id="answer3" placeholder="请输入数字">
+            <div class="hint">💡 提示：不是我不是我我没有</div>
+        </div>
+        
+        <button class="submit-btn" id="submitBtn" disabled>💕 提交答案 💕</button>
+    </div>
+
+    <!-- 欢迎部分 -->
+    <div class="container welcome-section" id="welcomeSection">
+        <div class="welcome-title">恭喜你！！全都答对啦🥰🥰太厉害了吧</div>
+        <div class="emoji">💝🎉✨</div>
+        <div class="heart">💖</div>
+        <div class="love-message">老公我也爱你🥰<br>亲亲亲亲</div>
+        <div class="kiss">💋</div>
+        <div class="emoji">💑👩‍❤️‍👨💏</div>
+        <p style="color: #ff9a9e; margin-top: 25px; font-size: 1.1em;">
+            欢迎回来～好想你qwq！！爱你💕
+        </p>
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const answer1 = document.getElementById('answer1');
+        const answer2 = document.getElementById('answer2');
+        const answer3 = document.getElementById('answer3');
+        const submitBtn = document.getElementById('submitBtn');
+        const passwordSection = document.getElementById('passwordSection');
+        const welcomeSection = document.getElementById('welcomeSection');
+
+        // 正确答案
+        const correctAnswers = {
+            answer1: 5,
+            answer2: 2,
+            answer3: 0
+        };
+
+        // 检查输入是否完成
+        function checkInputs() {
+            const allFilled = answer1.value !== '' && answer2.value !== '' && answer3.value !== '';
+            submitBtn.disabled = !allFilled;
+        }
+
+        // 验证答案
+        function validateAnswers() {
+            const userAnswers = {
+                answer1: parseInt(answer1.value),
+                answer2: parseInt(answer2.value),
+                answer3: parseInt(answer3.value)
+            };
+
+            // 检查所有答案是否正确
+            const isAllCorrect = Object.keys(correctAnswers).every(key => 
+                userAnswers[key] === correctAnswers[key]
+            );
+
+            if (isAllCorrect) {
+                // 答案正确，显示欢迎页面
+                passwordSection.style.opacity = '0';
+                setTimeout(() => {
+                    passwordSection.style.display = 'none';
+                    welcomeSection.style.display = 'block';
+                    setTimeout(() => {
+                        welcomeSection.style.opacity = '1';
+                        welcomeSection.classList.add('fade-in');
+                        createFloatingHearts();
+                    }, 100);
+                }, 500);
+            } else {
+                // 答案错误，显示提示
+                highlightWrongAnswers(userAnswers);
+                alert('答案不对哦，宝贝再想想～💭');
+            }
+        }
+
+        // 高亮显示错误答案
+        function highlightWrongAnswers(userAnswers) {
+            // 重置所有输入框样式
+            [answer1, answer2, answer3].forEach(input => {
+                input.style.borderColor = '#ffcdd2';
+            });
+
+            // 高亮错误答案
+            Object.keys(userAnswers).forEach((key, index) => {
+                const input = [answer1, answer2, answer3][index];
+                if (userAnswers[key] !== correctAnswers[key]) {
+                    input.style.borderColor = '#ff6b6b';
+                    input.style.animation = 'shake 0.5s';
+                    setTimeout(() => {
+                        input.style.animation = '';
+                    }, 500);
+                }
+            });
+        }
+
+        // 创建漂浮爱心
+        function createFloatingHearts() {
+            const hearts = ['💕', '💖', '💗', '💘', '💝', '💓', '💞'];
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 2 + 1.5) + 'em';
+                document.body.appendChild(heart);
+            }
+        }
+
+        // 添加输入监听事件
+        [answer1, answer2, answer3].forEach(input => {
+            input.addEventListener('input', checkInputs);
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    if (!submitBtn.disabled) {
+                        validateAnswers();
+                    }
+                }
+            });
+        });
+
+        // 添加提交按钮点击事件
+        submitBtn.addEventListener('click', validateAnswers);
+
+        // 添加摇动动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 初始检查
+        checkInputs();
+
+        // 预加载一些漂浮爱心
+        createFloatingHearts();
+    </script>
+</body>
+</html>
